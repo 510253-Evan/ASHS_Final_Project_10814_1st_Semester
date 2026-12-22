@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="搜尋附近住宿，比較價格、評分與距離。"
+    />
+    <title>住哪裡 Stayfinder｜附近住宿比較</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="住哪裡首頁">
+        <span class="brand-mark" aria-hidden="true">S</span>
+        <span>stayfinder<span class="brand-period">.</span></span>
+      </a>
+      <nav class="topnav" aria-label="主選單">
+        <a class="active" href="#search">找住宿</a>
+        <a href="#results">探索飯店</a>
+      </nav>
+      <span class="demo-pill"><span></span>展示版</span>
+    </header>
+
+    <main>
+      <section class="hero" id="search">
+        <div class="hero-copy">
+          <p class="eyebrow"><span></span> FIND YOUR PLACE</p>
+          <h1>下一站，住得更好。</h1>
+          <p class="hero-subtitle">
+            搜尋附近住宿，輕鬆比較價格、評價與距離。
+          </p>
+        </div>
+
+        <form class="search-panel" id="search-form">
+          <label class="search-field destination-field" for="destination">
+            <span class="field-icon" aria-hidden="true">⌖</span>
+            <span class="field-content">
+              <span class="field-label">目的地</span>
+              <input
+                id="destination"
+                name="destination"
+                type="search"
+                list="destinations"
+                value="台北"
+                placeholder="城市、地區或飯店"
+                autocomplete="off"
+              />
+              <datalist id="destinations">
+                <option value="台北"></option>
+                <option value="台北車站"></option>
+                <option value="西門町"></option>
+                <option value="信義區"></option>
+                <option value="台中"></option>
+                <option value="台南"></option>
+                <option value="高雄"></option>
+              </datalist>
+            </span>
+          </label>
+          <label class="search-field date-field" for="check-in">
+            <span class="field-icon calendar-icon" aria-hidden="true">▦</span>
+            <span class="field-content">
+              <span class="field-label">入住日期</span>
+              <input id="check-in" name="check-in" type="date" />
+            </span>
+          </label>
+          <label class="search-field date-field" for="check-out">
+            <span class="field-icon calendar-icon" aria-hidden="true">▦</span>
+            <span class="field-content">
+              <span class="field-label">退房日期</span>
+              <input id="check-out" name="check-out" type="date" />
+            </span>
+          </label>
+          <label class="search-field guests-field" for="guests">
+            <span class="field-icon people-icon" aria-hidden="true">♙</span>
+            <span class="field-content">
+              <span class="field-label">入住人數</span>
+              <select id="guests" name="guests">
+                <option value="1">1 位旅客</option>
+                <option value="2" selected>2 位旅客</option>
+                <option value="3">3 位旅客</option>
+                <option value="4">4 位旅客</option>
+                <option value="5">5 位旅客</option>
+                <option value="6">6 位旅客</option>
+              </select>
+            </span>
+          </label>
+          <button class="search-button" type="submit">
+            <span aria-hidden="true">⌕</span> 搜尋住宿
+          </button>
+        </form>
+        <p class="search-hint">
+          <span aria-hidden="true">✦</span>
+          展示版提供台北、台中、台南與高雄的範例住宿資料
+        </p>
+      </section>
+
+      <section class="results-section" id="results">
+        <div class="results-heading">
+          <div>
+            <p class="eyebrow results-eyebrow">STAYS NEAR YOU</p>
+            <h2><span id="heading-destination">台北</span> 附近的住宿</h2>
+            <p class="results-meta" id="results-meta" aria-live="polite"></p>
+          </div>
+          <label class="sort-control" for="sort-by">
+            <span>排序方式</span>
+            <select id="sort-by">
+              <option value="recommended">推薦排序</option>
+              <option value="price-asc">價格由低到高</option>
+              <option value="rating-desc">評分由高到低</option>
+              <option value="distance-asc">距離由近到遠</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="filter-row" aria-label="住宿篩選">
+          <label class="filter-control" for="max-price">
+            <span aria-hidden="true">↕</span>
+            <select id="max-price" aria-label="最高每晚價格">
+              <option value="0">所有價格</option>
+              <option value="3000">每晚 NT$3,000 以下</option>
+              <option value="5000">每晚 NT$5,000 以下</option>
+              <option value="8000">每晚 NT$8,000 以下</option>
+            </select>
+          </label>
+          <label class="filter-control" for="min-rating">
+            <span aria-hidden="true">★</span>
+            <select id="min-rating" aria-label="最低評分">
+              <option value="0">所有評分</option>
+              <option value="8">8 分以上</option>
+              <option value="9">9 分以上</option>
+            </select>
+          </label>
+          <label class="filter-control" for="min-stars">
+            <span aria-hidden="true">✧</span>
+            <select id="min-stars" aria-label="最低星級">
+              <option value="0">所有星級</option>
+              <option value="3">3 星以上</option>
+              <option value="4">4 星以上</option>
+              <option value="5">5 星</option>
+            </select>
+          </label>
+          <button class="clear-filters" id="clear-filters" type="button">
+            清除篩選
+          </button>
+        </div>
+
+        <div class="results-layout">
+          <div class="hotel-list" id="hotel-list" aria-live="polite"></div>
+          <aside class="map-panel" aria-label="飯店位置示意圖">
+            <div class="map-topline">
+              <div>
+                <span class="map-kicker">EXPLORE THE AREA</span>
+                <h3>看看周邊位置</h3>
+              </div>
+              <span class="map-pin-icon" aria-hidden="true">⌖</span>
+            </div>
+            <div class="map-canvas" id="map-canvas">
+              <div class="map-water"></div>
+              <div class="map-park park-one"></div>
+              <div class="map-park park-two"></div>
+              <div class="map-road road-one"></div>
+              <div class="map-road road-two"></div>
+              <div class="map-road road-three"></div>
+              <div class="map-road road-four"></div>
+              <span class="map-label label-center" id="map-center-label">台北</span>
+              <div class="map-markers" id="map-markers"></div>
+              <div class="map-legend">
+                <span class="legend-dot"></span>
+                <span>住宿位置</span>
+                <span class="legend-dash"></span>
+                <span>位置示意</span>
+              </div>
+            </div>
+            <p class="map-disclaimer">
+              地圖為位置示意；距離依範例座標估算，非即時導航。
+            </p>
+          </aside>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <a class="brand footer-brand" href="#">
+        <span class="brand-mark" aria-hidden="true">S</span>
+        <span>stayfinder<span class="brand-period">.</span></span>
+      </a>
+      <p>住宿資料與價格為展示用途，並非即時訂房資訊。</p>
+    </footer>
+  </body>
+</html>
